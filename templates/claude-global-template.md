@@ -22,6 +22,7 @@ Responde en <idioma>, también en las frases entre herramientas.
 1. <Regla en frase normal>, porque <qué pasó o qué evita>.
 2. No imprimas valores de secretos: solo nombre, ruta y permisos.
 3. Verifica contra el sistema vivo, no contra la documentación: <incidente que lo motivó>.
+4. Todo programa que consulte internet se identifica como un navegador genérico: no pongas institución, proyecto, tema, nombre ni correo en el User-Agent, en la cabecera `From` ni en parámetros como `mailto=`. Los sitios guardan esa identificación junto con la IP, también cuando se sale por una VPN. El hook `hooks/identificacion-red.py` lo frena; tus términos propios van en `~/.config/privacidad/terminos-identidad.txt`, fuera de todo repo.
 
 ## Dónde está cada cosa
 - <Carpeta de proyectos y su fuente de verdad de rutas>.

@@ -37,6 +37,10 @@ Flags clave: `--timeout` (30s), `--retries` (5), `--backoff` (2.0), `--delay`/`-
 (cortesia), `--user-agent`, `--contact` (header From), `--insecure`, `--ignore-robots`,
 `--allow-non-html`, `--inspect`, `--detect-api`, `--skip-failed`, `--no-resume`, `--log-every`.
 
+Privacidad: deja el User-Agent genérico de navegador que trae el script y no uses `--contact`
+ni pongas institución, proyecto, tema, nombre o correo en `--user-agent`. El sitio guarda esa
+identificación junto con la IP, también por VPN. Si el sitio exige un contacto, pregunta antes al usuario.
+
 Antes del primer uso: instalar dependencias en venv -> `pip install -r "${CLAUDE_SKILL_DIR}/requirements.txt"`.
 
 ## Documentacion de la skill

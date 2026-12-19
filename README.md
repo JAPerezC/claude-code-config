@@ -31,6 +31,7 @@ para que construyas los tuyos).
 |---|---|---|
 | PreToolUse | `hooks/security-gate.py` | Bloquea comandos destructivos (`rm -rf`, `chmod 777`, push forzado, lectura de `.env`/llaves) |
 | PostToolUse | `hooks/auto-format.py` | Formatea con `ruff` cada `.py` editado |
+| PreToolUse | `hooks/identificacion-red.py` | Bloquea código o comandos cuya identificación de red (User-Agent, `From`, `mailto=`) revele institución, tema, nombre o correo; `--revisar <carpeta>` revisa proyectos completos |
 
 En `settings.json` (no publicado) se registran además: banner de inicio de sesión,
 hora local en cada prompt, recordatorio post-compactación y beep al terminar.

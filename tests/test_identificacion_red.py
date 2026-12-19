@@ -162,6 +162,18 @@ class NoMarcaDatos(unittest.TestCase):
         self.assertEqual(r.returncode, 2)
 
 
+class RevisorCarpetaInexistente(unittest.TestCase):
+    def test_avisa_y_no_dice_que_todo_esta_bien(self):
+        r = subprocess.run(
+            [sys.executable, "-I", str(HOOK), "--revisar", "/no/existe/esta/carpeta"],
+            text=True,
+            capture_output=True,
+        )
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("no existe", r.stderr)
+        self.assertNotIn("Sin identificaciones", r.stdout)
+
+
 class Revisor(unittest.TestCase):
     def test_encuentra_y_tapa(self):
         with tempfile.TemporaryDirectory() as d:

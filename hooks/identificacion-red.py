@@ -233,7 +233,12 @@ def modo_hook() -> int:
 def modo_revisor(carpetas: list[str]) -> int:
     ts = terminos()
     total = 0
+    revisadas = 0
     for raiz in carpetas or [os.path.expanduser("~/proyectos")]:
+        if not os.path.isdir(raiz):
+            print(f"AVISO: la carpeta no existe, no se revisó: {raiz}", file=sys.stderr)
+            continue
+        revisadas += 1
         for d, subdirs, archivos in os.walk(raiz):
             subdirs[:] = [
                 s for s in subdirs if s not in OMITIR and not s.startswith(".codex")
@@ -253,6 +258,9 @@ def modo_revisor(carpetas: list[str]) -> int:
                 for n, valor, mot in hallazgos(texto, ts):
                     print(f"{p}:{n}: {tapar(valor)}   ← {', '.join(mot[:4])}")
                     total += 1
+    if not revisadas:
+        print("No se revisó nada: ninguna de las carpetas existe.", file=sys.stderr)
+        return 2
     print(
         f"\n{total} identificaciones que revelan algo."
         if total

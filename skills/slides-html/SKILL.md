@@ -2,11 +2,11 @@
 name: slides-html
 description: >
   Crear presentaciones HTML animadas y autocontenidas (un solo archivo, sin
-  dependencias) con dos modos: INSTITUCIONAL con la marca CCD/EGTP/Tec de
-  Monterrey (logos y colores oficiales), o PERSONAL con estilos curados no
+  dependencias) con dos modos: INSTITUCIONAL con una marca propia definida en
+  `brands/` (logos y colores oficiales), o PERSONAL con estilos curados no
   genéricos. Triggers: "presentación dinámica", "presentación HTML",
   "presentación animada", "deck interactivo", "presentación institucional",
-  "presentación del CCD/Tec/EGTP", "slides para el trabajo". Para decks
+  "slides para el trabajo". Para decks
   rápidos Markdown→PDF/PPTX usar marp-deck en su lugar.
 allowed-tools: Read, Write, Edit, Bash, Glob
 ---
@@ -37,8 +37,8 @@ Todo el contenido generado va en español con ortografía correcta (acentos,
 
 ## Fase 0: Detectar modo
 
-**Modo I — Institucional (CCD/EGTP/Tec).** Gatillos: el usuario menciona
-"institucional", "CCD", "EGTP", "Tec", "Escuela de Gobierno", "para el
+**Modo I — Institucional (marca en `brands/`).** Gatillos: el usuario menciona
+"institucional", el nombre de su institución, "para el
 trabajo", una contraparte institucional , o el deck es claramente
 laboral. → Flujo institucional (abajo).
 

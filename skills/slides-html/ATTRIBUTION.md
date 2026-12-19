@@ -10,10 +10,10 @@ zarazhangrui, licencia MIT, vendorizados el 2026-07-28 tras revisión manual
 - `animation-patterns.md` — referencia de patrones de animación
 - `STYLE_PRESETS.md` — 12 presets visuales curados (modo personal)
 
-El flujo de trabajo (SKILL.md), el brand pack `brands/ccd/` y las adaptaciones
-al español son obra propia. Los logos de `brands/ccd/logos/` son propiedad del
-CCD / EGTP / Tecnológico de Monterrey y se usan solo para materiales
-institucionales del usuario.
+El flujo de trabajo (SKILL.md) y las adaptaciones al español son obra propia.
+Los logos de una marca institucional (`brands/<marca>/logos/`) no se incluyen en
+este repositorio: son propiedad de cada institución y se usan solo para sus
+materiales.
 
 NO se vendorizaron los scripts del proyecto original (`extract-pptx.py`,
 `deploy.sh`, `export-pdf.sh`) ni el `bold-template-pack` (34 sistemas de

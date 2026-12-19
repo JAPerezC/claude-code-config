@@ -4,7 +4,7 @@ description: >
   Crear páginas web y dashboards NO genéricos con stack moderno: sitios con
   Astro 7 + Tailwind 4, dashboards y scrollytelling con SvelteKit 2 + LayerChart/
   ECharts + DuckDB-WASM. Sistema de tokens propio por proyecto, validadores de
-  paleta/anti-slop, y modo institucional CCD/EGTP/Tec SOLO para proyectos
+  paleta/anti-slop, y modo institucional (marca en `brands/`) SOLO para proyectos
   institucionales. Triggers: "crear página web", "landing", "portfolio", "sitio
   web", "micrositio", "dashboard web", "tablero interactivo", "scrollytelling",
   "reporte web interactivo", "publicar en GitHub Pages/Vercel/Netlify".
@@ -23,7 +23,7 @@ salvo que el usuario pida otro idioma.
 
 ## Fase 0: Dos decisiones antes de tocar código
 
-**A. Marca.** ¿El proyecto es institucional (CCD/EGTP/Tec, contrapartes de trabajo)? → leer `brands/<marca>.md` y usar SU sistema cerrado.
+**A. Marca.** ¿El proyecto es institucional (una institución o contraparte de trabajo)? → leer `brands/<marca>.md` y usar SU sistema cerrado.
 **Todo lo demás — proyectos personales y privados — usa dirección de arte
 propia por proyecto** (nunca aplicar la marca Tec por defecto; en caso de
 duda, preguntar).

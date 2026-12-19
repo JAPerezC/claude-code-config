@@ -138,6 +138,6 @@ Esta carpeta ya es un plugin (`.claude-plugin/plugin.json`) y su propio marketpl
 2. Quien quiera instalarla:
    ```
    /plugin marketplace add JAPerezC/claude-scraper-skill
-   /plugin install scraper@jorge-skills
+   /plugin install scraper@japerezc-skills
    ```
 3. Alternativa simple: copiar la carpeta `scraper/` a `~/.claude/skills/`.

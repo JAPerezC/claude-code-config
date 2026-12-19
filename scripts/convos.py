@@ -5,6 +5,7 @@ Uso: python convos.py [list|archive|clean]
 """
 
 import json
+import re
 import shutil
 import sys
 from datetime import datetime
@@ -58,8 +59,8 @@ def get_conversations(base_dir):
                     except Exception:
                         continue
 
-            proj_name = proj.name.replace("C--Users-jorge-", "").replace(
-                "C--Users-jorge", "HOME"
+            proj_name = re.sub(
+                r"^C--Users-[^-]+$", "HOME", re.sub(r"^C--Users-[^-]+-", "", proj.name)
             )
             convos.append(
                 {
@@ -143,7 +144,7 @@ def archive_project(base_dir, project_dir, current_session_id=None):
     archive_dir.mkdir(exist_ok=True)
 
     # Convertir CWD a nombre de directorio Claude
-    # C:\Users\jorge\work\projects\mundial-2026 -> C--Users-jorge-work-projects-mundial-2026
+    # C:\Users\<usuario>\work\proyecto -> C--Users-<usuario>-work-proyecto
     # Claude Code también convierte _ a - en los nombres
     project_path = Path(project_dir).resolve()
     path_str = str(project_path)

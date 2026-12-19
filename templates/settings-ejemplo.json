@@ -1,0 +1,52 @@
+{
+  "_nota": "Plantilla genérica para ~/.claude/settings.json (ver docs/buenas-practicas-2026-12.md). Combina con tu configuración; no la copies tal cual. Borra esta clave al usarla.",
+  "cleanupPeriodDays": 365,
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.*.local)",
+      "Read(**/.env.production)",
+      "Edit(**/.env)",
+      "Edit(**/.env.local)",
+      "Edit(**/.env.*.local)",
+      "Edit(**/.env.production)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/**)"
+    ]
+  },
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "Host: <qué máquina es, de quién, con qué usuario corre Claude y si tiene sudo>",
+      "Control de versiones: <tus organizaciones o usuarios de GitHub de confianza y si sus repos son privados>",
+      "Red de confianza: <tu VPN o red privada, y los servicios propios con sus puertos>",
+      "Datos sensibles: <dónde viven secretos, documentos personales y datos de clientes>"
+    ],
+    "allow": [
+      "$defaults",
+      "<acciones rutinarias que el clasificador bloquea y tú consideras seguras, con su límite>"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "<cambios de infraestructura o de red: solo si lo pides en la conversación>",
+      "<borrar o podar respaldos: solo si lo pides>"
+    ],
+    "hard_deny": [
+      "$defaults",
+      "Leer datos personales o de clientes en esta sesión está permitido; lo prohibido es enviarlos, o armar un flujo que los envíe, a servicios externos distintos de los que apruebes."
+    ]
+  },
+  "sandbox": {
+    "enabled": false,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "autoAllowBashIfSandboxed": false,
+    "credentials": {
+      "envVars": [{ "name": "<NOMBRE_DE_UN_TOKEN_DE_TU_SHELL>", "mode": "deny" }]
+    }
+  }
+}
